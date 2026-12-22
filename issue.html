@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue Book</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+{% include 'navbar.html' %}
+
+<div class="container mt-4">
+
+  <div class="text-center mb-4">
+    <h1 class="fw-bold">📕 Issue Book</h1>
+    <p class="text-muted">Issue a book to a student</p>
+  </div>
+
+  <!-- Issue Form -->
+  <div class="card shadow-sm mb-5">
+    <div class="card-body">
+      <h4 class="mb-3">Book Request</h4>
+
+      <form action="/issue_book" method="POST" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label fw-bold">Student Name</label>
+          <select name="student_name" class="form-select" required>
+  <option value="">-- Select Student --</option>
+  {% for s in students %}
+  <option value="{{ s.name }}">{{ s.name }}</option>
+  {% endfor %}
+</select>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Book</label>
+          <select name="book_id" class="form-select" required>
+            <option value="">-- Select Book --</option>
+            {% for book in books %}
+            <option value="{{ book.id }}">{{ book.title }} ({{ book.copies }} left)</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">Due Date</label>
+          <input type="date" name="due_date" class="form-control" required>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">Issue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Issued Books Table -->
+  <h3>Issued Books</h3>
+  <form action="/issue" method="GET" class="d-flex mb-3">
+  <input type="text" name="q" value="{{ q }}" class="form-control me-2"
+         placeholder="Search by student name, book name, ISBN or ID">
+  <button type="submit" class="btn btn-success">Search</button>
+  <a href="/issue" class="btn btn-secondary ms-2">Clear</a>
+</form>
+<table class="table table-bordered table-striped">
+  <thead class="table-primary">
+    <tr>
+      <th>ID</th>
+      <th>Student</th>
+      <th>Book</th>
+      <th>ISBN</th>
+      <th>Issue Date</th>
+      <th>Due Date</th>
+      <th>Fine</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in issues %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.student_name }}</td>
+      <td>{{ item.title }}</td>
+      <td>{{ item.isbn or '-' }}</td>
+      <td>{{ item.issue_date }}</td>
+      <td>{{ item.due_date }}</td>
+      <td>
+        {% if item.fine > 0 %}
+          <span class="text-danger fw-bold">₹{{ item.fine }}</span>
+        {% else %}
+          -
+        {% endif %}
+      </td>
+      <td>
+        {% if item.return_date %}
+          <span class="badge bg-success">Returned on {{ item.return_date }}</span>
+        {% else %}
+          <a href="/return_book/{{ item.id }}" class="btn btn-warning btn-sm">Return</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="8" class="text-center">No records found</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+</body>
+</html>

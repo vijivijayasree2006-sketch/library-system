@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSM</title>
+<head>
+  <meta charset="UTF-8">
+  <title>Books</title>
+
+  <!-- Bootstrap (inga paste pannunga) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<link rel="icon" type="image/x-icon" href="img/ssm2.png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<body>
+    {% include 'navbar.html' %}
+
+<div>
+  <center>
+    
+<!-- Hero Section -->
+
+<section class="bg-primary text-white py-5">
+
+    <div class="container py-5">
+
+        <div class="row justify-content-center text-center">
+
+            <div class="col-lg-8">
+
+                <!-- Heading -->
+                <h1 class="display-4 fw-bold">
+                    Discover Your Next Great Book
+                </h1>
+
+                <!-- Description -->
+                <p class="lead mt-3">
+                    Search thousands of books available
+                    in our library.
+                </p>
+
+
+                <!-- Search Box -->
+            <form action="/books" method="GET">
+                <div class="input-group input-group-lg mt-4">
+                <input type="text" name="q" class="form-control" placeholder="Search books, authors...">
+                 <button type="submit" class="btn btn-warning">🔍</button>
+                 </div>
+            </form>
+
+
+                <!-- Explore Button -->
+                <div class="mt-4">
+
+                    <a href="books.html"
+                       class="btn btn-light btn-lg px-4">
+
+                        Explore Books
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+  
+  <img src="/static/img/learn.png" class="rounded float-start" alt="..." width="600px" height="550px">
+<img src="/static/img/boy.jpg" class="rounded float-end" alt="..." width="600px" height="550px">
+  
+
+  
+  
+  </center>
+</div>
+
+
+<!-- Statistics Section -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="text-center mb-5">
+
+            
+
+            <h2 class="fw-bold">
+                Learn • Read • Grow • Succeed
+            </h2>
+
+            <p class="text-muted">
+                Our library connects students with knowledge
+                and learning resources.
+            </p>
+
+        </div>
+
+
+        <!-- Statistics Cards -->
+
+        <div class="row g-4">
+
+
+            <!-- Books -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow text-center h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="display-4 mb-3">
+                            📚
+                        </div>
+
+                        <h2 class="fw-bold text-primary">
+                            {{ total_books }}
+                        </h2>
+
+                        <h5 class="fw-bold">
+                            Books
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Books available in our library
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Students -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow text-center h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="display-4 mb-3">
+                            👨‍🎓
+                        </div>
+
+                        <h2 class="fw-bold text-success">
+                            {{ total_students }}
+                        </h2>
+
+                        <h5 class="fw-bold">
+                            Students
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Students using our library
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Books Issued -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow text-center h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="display-4 mb-3">
+                            📖
+                        </div>
+
+                        <h2 class="fw-bold text-warning">
+                            {{ total_issued }}
+                        </h2>
+
+                        <h5 class="fw-bold">
+                            Books Issued
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Books issued to students
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Members -->
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card border-0 shadow text-center h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="display-4 mb-3">
+                            🏆
+                        </div>
+
+                        <h2 class="fw-bold text-danger">
+                           {{ not_returned }}
+                        </h2>
+
+                        <h5 class="fw-bold">
+                            Members
+                        </h5>
+
+                        <p class="text-muted mb-0">
+                            Active library members
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<div class="container mt-4">
+  <center>
+
+    <div class="row">
+
+        <!-- Card 1 -->
+        <div class="col-md-3">
+            <div class="card">
+                <img src="/static/img/html.avif" class="card-img-top" alt="HTML" width="220" height="220">
+
+                <div class="card-body">
+                    <h5 class="card-title">HTML Course</h5>
+                    <p class="card-text">
+                        Learn HTML and create web pages.
+                    </p>
+                    <a href="course.html" class="btn btn-primary">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="col-md-3">
+            <div class="card">
+                <img src="/static/img/css2.jpg" class="card-img-top" alt="CSS" width="220" height="220">
+
+                <div class="card-body">
+                    <h5 class="card-title">CSS Course</h5>
+                    <p class="card-text">
+                        Learn CSS and design beautiful websites.
+                    </p>
+                    <a href="course.html" class="btn btn-primary">
+                       Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="col-md-3">
+            <div class="card">
+                <img src="/static/img/jss.jpg" class="card-img-top" alt="JavaScript" width="220" height="220">
+
+                <div class="card-body">
+                    <h5 class="card-title">JavaScript Course</h5>
+                    <p class="card-text">
+                        Learn JavaScript and create interactive websites.
+                    </p>
+                    <a href="course.html" class="btn btn-primary">
+                       Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Card 4 -->
+        <div class="col-md-3">
+            <div class="card">
+                <img src="/static/img/python.jpg" class="card-img-top" alt="Python" width="220" height="220">
+
+                <div class="card-body">
+                    <h5 class="card-title">Python Course</h5>
+                    <p class="card-text">
+                        Learn Python from basic to advanced.
+                    </p>
+                    <a href="python.html" class="btn btn-primary">
+                       Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </center>
+
+    
+
+</div>
+<script src="/static/sea.js"></script>
+</body>
+
+
+</head>
+</html>
